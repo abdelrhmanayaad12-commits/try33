@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System | Borrowing History</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="books-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="borrowing-history.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">&times;</button>
+
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+        <h2>Library System</h2>
+        <p>Library Management System</p>
+      </div>
+
+      <nav class="side-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Book Catalog</a>
+        <a href="book_details.html">Book Details</a>
+        <a href="borrowing-history.html" class="active">Borrowing History</a>
+        <a href="dashboard.html">Librarian Dashboard</a>
+      </nav>
+
+    </aside>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+      <!-- Header -->
+      <header class="header">
+
+        <div class="left-header">
+          <button class="menu" id="menuBtn" type="button" aria-label="Show or hide the sidebar">☰</button>
+        </div>
+
+        <div class="right-header">
+          <div class="search-container">
+            <input type="search" id="book-search" placeholder="Search for books" aria-label="Search for books" autocomplete="off">
+            <div id="search-results"></div>
+          </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / Dark mode">🌙</button>
+          <button class="notification" type="button" aria-label="Notifications">🔔</button>
+          <a class="login-link" id="loginLink" href="login.html">Log in</a>
+
+          <div class="profile">
+            <span id="profileIcon">👤</span>
+            <p id="profileName">Guest</p>
+          </div>
+        </div>
+
+      </header>
+
+      <main class="page">
+        <section class="heading">
+          <div class="eyebrow">Your activity</div>
+          <h1>Borrowing History</h1>
+          <p>Track and manage your borrowed books and returns.</p>
+        </section>
+
+        <section class="stats" aria-label="Borrowing summary">
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div><p>Total Borrowed</p><h2 id="statBorrowed">0</h2></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">↩️</div>
+            <div><p>Returned Books</p><h2 id="statReturned">0</h2></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏰</div>
+            <div><p>Overdue Books</p><h2 id="statOverdue">0</h2></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-top">
+            <div>
+              <h2>Borrowing Records</h2>
+              <p>View all your borrowing activities.</p>
+            </div>
+            <div class="filters">
+              <input type="search" id="history-search" placeholder="Search by book title" aria-label="Search by book title">
+              <select id="status-filter" aria-label="Filter by status">
+                <option value="all">All Status</option>
+                <option value="Borrowed">Borrowed</option>
+                <option value="Returned">Returned</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Book Title</th>
+                  <th>Author</th>
+                  <th>Borrow Date</th>
+                  <th>Due Date</th>
+                  <th>Return Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; 2026 Library Management System</p>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>

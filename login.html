@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System | Log in / Sign up</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="books-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="auth.js" defer></script>
+</head>
+
+<body>
+  <div class="auth-page">
+
+    <div class="auth-top">
+      <a class="back" href="index.html">← Back to Home</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / Dark mode">🌙</button>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="auth-card">
+
+        <div class="auth-brand">
+          <div class="logo-icon">📚</div>
+          <h1>Welcome</h1>
+          <p>Log in or create a member account.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Log in</button>
+          <button class="tab" id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="signupForm">Sign up</button>
+        </div>
+
+        <!-- ===== Log in ===== -->
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="loginId">Phone number or National ID</label>
+              <input id="loginId" type="text" inputmode="numeric" autocomplete="username" placeholder="01012345678">
+              <span class="error"></span>
+            </div>
+            <div class="field full">
+              <label for="loginPass">Password</label>
+              <input id="loginPass" type="password" autocomplete="current-password">
+              <span class="error"></span>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">Log in</button>
+          <p class="form-msg" id="loginMsg" role="status"></p>
+          <p class="switch-hint">No account yet? <button type="button" data-goto="signup">Sign up</button></p>
+        </form>
+
+        <!-- ===== Sign up ===== -->
+        <form class="auth-form" id="signupForm" novalidate hidden>
+
+          <div class="form-grid">
+
+            <div class="field full">
+              <span class="label">Profile photo (optional)</span>
+              <div class="photo-row">
+                <div class="photo-preview" id="photoPreview" aria-hidden="true">👤</div>
+                <label class="photo-btn" for="photoInput">Choose a photo</label>
+                <input id="photoInput" type="file" accept="image/*">
+              </div>
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suName">Full name</label>
+              <input id="suName" type="text" autocomplete="name">
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="suAge">Age</label>
+              <input id="suAge" type="number" min="5" max="120" inputmode="numeric">
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="suPhone">Phone number</label>
+              <input id="suPhone" type="tel" autocomplete="tel" placeholder="01012345678">
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suAddress">Address</label>
+              <textarea id="suAddress" autocomplete="street-address"></textarea>
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suNid">National ID (14 digits)</label>
+              <input id="suNid" type="text" inputmode="numeric" maxlength="14" autocomplete="off">
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suPass">Password (at least 6 characters)</label>
+              <input id="suPass" type="password" autocomplete="new-password">
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <span class="label" id="interestsLabel">Interests (choose one or more)</span>
+              <div class="interest-chips" id="interestChips" role="group" aria-labelledby="interestsLabel"></div>
+              <span class="error"></span>
+            </div>
+
+          </div>
+
+          <button class="submit-btn" type="submit">Create account</button>
+          <p class="form-msg" id="signupMsg" role="status"></p>
+          <p class="switch-hint">Already a member? <button type="button" data-goto="login">Log in</button></p>
+        </form>
+
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2026 Library Management System</p>
+    </footer>
+  </div>
+</body>
+</html>

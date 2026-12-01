@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System | Catalog</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="books-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">&times;</button>
+
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+        <h2>Library System</h2>
+        <p>Library Management System</p>
+      </div>
+
+      <nav class="side-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html" class="active">Book Catalog</a>
+        <a href="book_details.html">Book Details</a>
+        <a href="borrowing-history.html">Borrowing History</a>
+        <a href="dashboard.html">Librarian Dashboard</a>
+      </nav>
+
+    </aside>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+      <!-- Header -->
+      <header class="header">
+
+        <div class="left-header">
+          <button class="menu" id="menuBtn" type="button" aria-label="Show or hide the sidebar">☰</button>
+        </div>
+
+        <div class="right-header">
+          <div class="search-container">
+            <input type="search" id="book-search" placeholder="Search for books" aria-label="Search for books" autocomplete="off">
+            <div id="search-results"></div>
+          </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / Dark mode">🌙</button>
+          <button class="notification" type="button" aria-label="Notifications">🔔</button>
+          <a class="login-link" id="loginLink" href="login.html">Log in</a>
+
+          <div class="profile">
+            <span id="profileIcon">👤</span>
+            <p id="profileName">Guest</p>
+          </div>
+        </div>
+
+      </header>
+
+      <main class="page">
+        <section class="heading">
+          <div class="eyebrow">Explore our collection</div>
+          <h1>Library Catalog</h1>
+          <p>Search by book title, author, or category.</p>
+        </section>
+
+        <section class="search-panel" id="search">
+          <form class="search-row" id="searchForm">
+            <input id="searchInput" type="search" placeholder="Search books or authors..." aria-label="Search books or authors">
+            <button type="submit">Search</button>
+          </form>
+          <p class="hint">Try: “Learning SQL”, “Tanenbaum”, or “Databases”.</p>
+        </section>
+
+        <!-- Category buttons (built by catalog.js from books-data.js) -->
+        <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+
+        <div class="results-line">
+          <span id="resultsCount">Showing all books</span>
+          <span id="totalCount">Sample collection</span>
+        </div>
+
+        <section class="book-grid" id="bookGrid" aria-label="Book catalog"></section>
+
+        <p id="emptyMessage">No books found. Try another title, author, or category.</p>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; 2026 Library Management System</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Book details window (filled by catalog.js) -->
+  <div class="modal" id="bookModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close details">&times;</button>
+      <img class="modal-cover" id="modalCover" src="" alt="">
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <dl class="details">
+          <dt>Author</dt><dd id="mdAuthor"></dd>
+          <dt>Pages</dt><dd id="mdPages"></dd>
+          <dt>Chapters</dt><dd id="mdChapters"></dd>
+          <dt>Published</dt><dd id="mdYear"></dd>
+          <dt>Specialty</dt><dd id="mdCategory"></dd>
+          <dt>Status</dt><dd><span class="badge" id="mdStatus"></span></dd>
+        </dl>
+        <div class="modal-actions">
+          <a class="btn primary" id="mdLink" href="book_details.html">Full details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

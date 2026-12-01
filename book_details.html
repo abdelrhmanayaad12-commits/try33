@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System | Book Details</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="books-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="book-details.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">&times;</button>
+
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+        <h2>Library System</h2>
+        <p>Library Management System</p>
+      </div>
+
+      <nav class="side-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Book Catalog</a>
+        <a href="book_details.html" class="active">Book Details</a>
+        <a href="borrowing-history.html">Borrowing History</a>
+        <a href="dashboard.html">Librarian Dashboard</a>
+      </nav>
+
+    </aside>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+      <!-- Header -->
+      <header class="header">
+
+        <div class="left-header">
+          <button class="menu" id="menuBtn" type="button" aria-label="Show or hide the sidebar">☰</button>
+        </div>
+
+        <div class="right-header">
+          <div class="search-container">
+            <input type="search" id="book-search" placeholder="Search for books" aria-label="Search for books" autocomplete="off">
+            <div id="search-results"></div>
+          </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / Dark mode">🌙</button>
+          <button class="notification" type="button" aria-label="Notifications">🔔</button>
+          <a class="login-link" id="loginLink" href="login.html">Log in</a>
+
+          <div class="profile">
+            <span id="profileIcon">👤</span>
+            <p id="profileName">Guest</p>
+          </div>
+        </div>
+
+      </header>
+
+      <main class="page">
+        <section class="heading">
+          <div class="eyebrow">Book information</div>
+          <h1>Book Details</h1>
+          <p>Everything about this book in one place.</p>
+        </section>
+
+        <section class="book-details" id="bookDetails">
+          <div class="book-image">
+            <img id="book-cover" src="" alt="Book cover">
+          </div>
+
+          <div class="detail-info">
+            <h2 id="book-title"></h2>
+
+            <dl class="details">
+              <dt>Author</dt><dd id="book-author"></dd>
+              <dt>Category</dt><dd id="book-category"></dd>
+              <dt>Published</dt><dd id="book-year"></dd>
+              <dt>Pages</dt><dd id="book-pages"></dd>
+              <dt>Chapters</dt><dd id="book-chapters"></dd>
+              <dt id="isbn-label" hidden>ISBN</dt><dd id="book-isbn" hidden></dd>
+            </dl>
+
+            <div id="description-box" hidden>
+              <h3>Book Description</h3>
+              <p id="book-description"></p>
+            </div>
+
+            <div class="availability">
+              <b>Availability:</b>
+              <span class="badge" id="book-status"></span>
+            </div>
+
+            <button type="button" class="btn primary" id="borrow-btn">Borrow this book</button>
+            <p class="form-msg" id="borrow-msg" role="status"></p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>&copy; 2026 Library Management System</p>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
